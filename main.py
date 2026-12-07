@@ -27,15 +27,23 @@ def main():
         analyze_file_type_slug=os.environ.get('OUTPUT_TYPE_SLUG', dev_analyze_file_type_slug),
         working_copy=os.environ.get('OUTPUT_WORKING_COPY_FILE', dev_working_copy)
     )
-    observer = Observer()
-    observer.schedule(event_handler, os.path.dirname(listen_on), recursive=False)
-    observer.start()
+    observer = start_observer(event_handler=event_handler, listen_on=listen_on)
     try:
         while True:
             time.sleep(1)
     except KeyboardInterrupt:
         observer.stop()
     observer.join()
+
+
+def start_observer(event_handler: CargoAgentEventHandler, listen_on: str) -> Observer:
+    observer = Observer()
+    observer.schedule(event_handler, os.path.dirname(listen_on), recursive=False)
+    observer.start()
+
+    # a fast App may have written its output before the observer ran: no event will come for it
+    event_handler.analyze_existing_output_file()
+    return observer
 
 
 if __name__ == '__main__':

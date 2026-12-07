@@ -219,5 +219,6 @@ With the pull request link from above, you are able to request the IO type on Mo
 1. Open `main.py` and adjust `dev_analyze_file`. This file will be analyzed.
 2. Run `main.py`
 3. The cargo-agent listens now to an added or modified file named by 1.: `INFO: init for /opt/couchbits/projects/max-planck-gesellschaft/moveapps/apps/cargo-agent-python/resources/raw/input2_LatLon.pickle`
+   If the file exists already, it is analyzed once right away: `INFO: output-file exists already`. A fast App writes its output before the cargo-agent has started, and no file event follows for it.
 4. Now insert or modify this file (eg. by `touch resources/raw/input2_LatLon.pickle`): `INFO: output-file change detected!`
 5. The result json file content will be printed and persisted in `resources/result/result.json`
